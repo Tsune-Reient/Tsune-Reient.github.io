@@ -11,11 +11,11 @@ permissions:
 jobs:
   smoke:
     runs-on: windows-latest
-    strategy:
-      matrix:
-        shell: [powershell, pwsh]
     steps:
       - uses: actions/checkout@v6
-      - name: Test installer bootstrap without installing ESH
-        shell: ${{ matrix.shell }}
+      - name: Test Windows PowerShell 5.1
+        shell: powershell
+        run: ./tests/smoke-windows.ps1
+      - name: Test PowerShell 7
+        shell: pwsh
         run: ./tests/smoke-windows.ps1
