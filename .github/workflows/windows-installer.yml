@@ -1,0 +1,21 @@
+name: Windows installer smoke test
+on:
+  push:
+    paths:
+      - esh.ps1
+      - tests/smoke-windows.ps1
+      - .github/workflows/windows-installer.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        shell: [powershell, pwsh]
+    steps:
+      - uses: actions/checkout@v6
+      - name: Test installer bootstrap without installing ESH
+        shell: ${{ matrix.shell }}
+        run: ./tests/smoke-windows.ps1

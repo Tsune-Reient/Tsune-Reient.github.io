@@ -4,6 +4,12 @@ Short installation links for my projects.
 
 ## Extended Subtitle Helper (ESH)
 
+Windows (PowerShell):
+
+```powershell
+irm https://tsune-reient.github.io/esh.ps1 | iex
+```
+
 Linux and macOS:
 
 ```sh
